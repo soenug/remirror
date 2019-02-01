@@ -7,7 +7,4 @@ module.exports = {
   displayName: 'remirror',
   setupFilesAfterEnv: [join(__dirname, 'jest.framework.ts')],
   testEnvironment: 'jsdom',
-  moduleNameMapper: {
-    '@test-utils$': join(__dirname, 'src', '__tests__', 'test-utils.tsx'),
-  },
 };
