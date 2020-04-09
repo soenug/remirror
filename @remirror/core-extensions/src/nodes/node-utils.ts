@@ -18,14 +18,17 @@ export const convertToPt = (styleValue: string) => {
   if (!matches) {
     return 0;
   }
-  let value = parseFloat(matches[1]);
+  let value = Number.parseFloat(matches[1]);
   const unit = matches[2];
+
   if (!value || !unit) {
     return 0;
   }
+
   if (unit === 'px') {
     value = PIXEL_TO_PT_RATIO * value;
   }
+
   return value;
 };
 
