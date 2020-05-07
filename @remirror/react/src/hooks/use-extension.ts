@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import {
   AnyExtension,
   AnyExtensionConstructor,
-  ExtensionFromConstructor,
   GetProperties,
   GetSettings,
   IfNoRequiredProperties,
+  Of,
 } from '@remirror/core';
 
 import { useRemirror } from './use-remirror';
@@ -17,7 +17,7 @@ import { useRemirror } from './use-remirror';
  * Written in shorthand as it's only used in this file.
  */
 type SettingsOfConstructor<Constructor extends AnyExtensionConstructor> = GetSettings<
-  ExtensionFromConstructor<Constructor>
+  Of<Constructor>
 >;
 
 export const useExtension = <Type extends AnyExtensionConstructor>(
@@ -37,14 +37,13 @@ export const useExtension = <Type extends AnyExtensionConstructor>(
  * Written in shorthand as it's only used in this file.
  */
 type PropertiesOfConstructor<Constructor extends AnyExtensionConstructor> = GetProperties<
-  ExtensionFromConstructor<Constructor>
+  Of<Constructor>
 >;
 
 export const useExtensionProperties = <Type extends AnyExtensionConstructor>(
   Constructor: Type,
   properties: PropertiesOfConstructor<Type>,
 ) => {
-  const dependencyArray = useRef(Constructor.propertyKeys).current;
   const { manager } = useRemirror();
 
   const extension: AnyExtension = useMemo(() => manager.getExtension(Constructor), [
@@ -54,6 +53,5 @@ export const useExtensionProperties = <Type extends AnyExtensionConstructor>(
 
   useEffect(() => {
     extension.setProperties(properties);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [extension, ...dependencyArray]);
+  }, [extension, properties]);
 };
