@@ -32,7 +32,6 @@ When added to your editor it will provide the required nodes, marks to your edit
 
 ```ts
 import { EditorManager } from '@remirror/core';
-import { ParagraphExtension } from '@remirror/extension-paragraph';
 import { CorePreset } from '@remirror/preset-core';
 
 // Create the preset
@@ -51,7 +50,8 @@ manager.addView(element);
 // You now have a basic working editor.
 ```
 
-Granted the above won't do much but it'll type and what else do you really need in an editor.
+Granted, the above won't do much. It will allow you to type, and what else do you really need in an
+editor.
 
 ## Credits
 
