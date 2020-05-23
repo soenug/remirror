@@ -1,14 +1,17 @@
 # @remirror/react-renderer
 
-[![npm bundle size (scoped)](https://img.shields.io/bundlephobia/minzip/@remirror/react-renderer.svg?)](https://bundlephobia.com/result?p=@remirror/react-renderer)
-[![npm](https://img.shields.io/npm/dm/@remirror/react-renderer.svg?&logo=npm)](https://www.npmjs.com/package/@remirror/react-renderer)
+This package is **deprecated** and it's functionality is included by default with the
+`@remirror/react` package.
 
-Enables rendering a remirror object node into react components.
-
-## Installation
+It is now accessible with the following installation.
 
 ```bash
-yarn add @remirror/react-renderer # yarn
-pnpm add @remirror/react-renderer # pnpm
-npm install @remirror/react-renderer # npm
+# Yarn
+yarn add @remirror/react
+
+# PNPM
+pnpm add @remirror/react
+
+# npm
+npm install @remirror/react
 ```
