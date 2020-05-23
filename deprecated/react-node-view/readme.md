@@ -1,6 +1,17 @@
 # @remirror/react-node-view
 
-[![npm bundle size (scoped)](https://img.shields.io/bundlephobia/minzip/@remirror/react-node-view.svg?)](https://bundlephobia.com/result?p=@remirror/react-node-view)
-[![npm](https://img.shields.io/npm/dm/@remirror/react-node-view.svg?&logo=npm)](https://www.npmjs.com/package/@remirror/react-node-view)
+This package is **deprecated** and it's functionality is included by default with the
+`@remirror/react` package.
 
-Create your prosemirror node views with react.
+It is now accessible with the following installation.
+
+```bash
+# Yarn
+yarn add @remirror/react
+
+# PNPM
+pnpm add @remirror/react
+
+# npm
+npm install @remirror/react
+```
