@@ -45,5 +45,6 @@ export const getBrowserName = (): SupportedBrowserName =>
 /**
  * Prefix the browser name to the passed in string
  */
-export const prefixBrowserName = (...value: string[]) =>
-  `${getBrowserName()}-${process.platform}-${__SERVER__.name}-${value.join('-')}`;
+export function prefixBrowserName(...value: string[]): string {
+  return `${getBrowserName()}-${process.platform}-${__SERVER__.name}-${value.join('-')}`;
+}

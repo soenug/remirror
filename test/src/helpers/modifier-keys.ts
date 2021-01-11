@@ -252,7 +252,7 @@ const isApple = () => process.platform === 'darwin';
  * pressKeyWithModifier('Mod-Shift-b');
  * ```
  */
-export async function pressKeyWithModifier(pattern: string) {
+export async function pressKeyWithModifier(pattern: string): Promise<void> {
   if (selectAllShortcuts.has(pattern.toLowerCase())) {
     return selectAll();
   }

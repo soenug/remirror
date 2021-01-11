@@ -111,8 +111,8 @@ export async function type({ text, delay = 10 }: TypeProps) {
   return page.keyboard.type(text, { delay });
 }
 
-export * from './modifier-keys';
 export * from './images';
+export * from './modifier-keys';
 
 interface HTMLObject {
   _: 'HTML';
