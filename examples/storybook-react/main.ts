@@ -3,7 +3,7 @@ import { Configuration } from 'webpack';
 import WorkerPlugin from 'worker-plugin';
 
 export default {
-  stories: ['./stories/*.stories.tsx'],
+  stories: ['./src/*.stories.tsx'],
   addons: ['@storybook/addon-actions', '@storybook/addon-links'],
   webpackFinal: async (config: Configuration): Promise<Configuration> => {
     config.module?.rules.push({
