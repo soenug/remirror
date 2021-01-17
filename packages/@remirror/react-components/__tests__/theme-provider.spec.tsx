@@ -1,6 +1,6 @@
 import { strictRender } from '@remirror/testing/react';
 
-import { ThemeProvider } from '../react-providers';
+import { ThemeProvider } from '../';
 
 describe('ThemeProvider', () => {
   it('should render', () => {
