@@ -1,11 +1,16 @@
 {
-  "extends": "@tsconfig/svelte/tsconfig.json",
+  "__AUTO_GENERATED__": [
+    "To update the configuration edit the following field.",
+    "`package.json > @remirror > tsconfigs > 'src'`",
+    "",
+    "Then run: `pnpm -w generate:ts`"
+  ],
+  "extends": "../../../support/tsconfig.base.json",
   "compilerOptions": {
+    "types": [],
+    "declaration": false,
     "noEmit": true,
-    "declaration": true,
-    "importsNotUsedAsValues": "error"
+    "skipLibCheck": true
   },
-
-  "include": ["src/**/*", "declaration.d.ts"],
-  "exclude": ["node_modules/*", "__sapper__/*", "public/*"]
+  "include": ["src"]
 }
