@@ -1,6 +1,6 @@
 import { FromToProps, sort } from '@remirror/core';
 
-import type { Annotation, OmitText } from './types';
+import type { Annotation, OmitText } from './annotation-types';
 
 /**
  * Reflects one non-overlapping segment

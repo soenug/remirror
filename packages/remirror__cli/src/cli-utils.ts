@@ -1,6 +1,6 @@
 import updateNotifier from 'update-notifier';
 
-import type { CommandContext } from './types';
+import type { CommandContext } from './cli-types';
 
 /**
  * Notify the user of available updates to the CLI.
