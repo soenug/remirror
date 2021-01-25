@@ -7,7 +7,7 @@
   ],
   "extends": "../../support/tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node", "@types/requestidlecallback"],
+    "types": [],
     "declaration": false,
     "noEmit": true,
     "skipLibCheck": true
