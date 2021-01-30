@@ -15,5 +15,21 @@
     "outDir": "../dist-types"
   },
   "include": ["./"],
-  "references": []
+  "references": [
+    {
+      "path": "../../remirror__core/src"
+    },
+    {
+      "path": "../../remirror__extension-react-native-bridge/src"
+    },
+    {
+      "path": "../../remirror__pm/src"
+    },
+    {
+      "path": "../../remirror__react-core/src"
+    },
+    {
+      "path": "../../create-context-state/src"
+    }
+  ]
 }
