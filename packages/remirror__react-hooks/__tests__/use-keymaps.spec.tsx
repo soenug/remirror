@@ -3,17 +3,17 @@ import { act, strictRender } from 'testing/react';
 import { ExtensionPriority, prosemirrorNodeToHtml } from '@remirror/core';
 import { createReactManager, Remirror, useRemirror } from '@remirror/react';
 
-import { useKeymap } from '../use-keymap';
+import { useKeymaps } from '../use-keymaps';
 
-describe('useKeymap', () => {
+describe('useKeymaps', () => {
   it('captures keymaps in correct order', () => {
-    const editor = RemirrorTestChain.create(createReactManager([]));
+    const editor = RemirrorTestChain.create(createReactManager([], { stringHandler: 'html' }));
     const mock = jest.fn((_: number) => false);
     const HooksComponent = () => {
-      useKeymap({ Enter: () => mock(1) });
-      useKeymap({ Enter: () => mock(2) });
-      useKeymap({ Enter: () => mock(3) });
-      useKeymap({ Enter: () => mock(4) });
+      useKeymaps({ Enter: () => mock(1) });
+      useKeymaps({ Enter: () => mock(2) });
+      useKeymaps({ Enter: () => mock(3) });
+      useKeymaps({ Enter: () => mock(4) });
 
       return null;
     };
@@ -32,13 +32,13 @@ describe('useKeymap', () => {
   });
 
   it('prioritizes the keymaps', () => {
-    const editor = RemirrorTestChain.create(createReactManager([]));
+    const editor = RemirrorTestChain.create(createReactManager([], { stringHandler: 'html' }));
     const mock = jest.fn((_: number) => false);
     const HooksComponent = () => {
-      useKeymap({ Enter: () => mock(1) }, ExtensionPriority.Default);
-      useKeymap({ Enter: () => mock(2) }, ExtensionPriority.Highest);
-      useKeymap({ Enter: () => mock(3) }, ExtensionPriority.Medium);
-      useKeymap({ Enter: () => mock(4) }, ExtensionPriority.Critical);
+      useKeymaps({ Enter: () => mock(1) }, ExtensionPriority.Default);
+      useKeymaps({ Enter: () => mock(2) }, ExtensionPriority.Highest);
+      useKeymaps({ Enter: () => mock(3) }, ExtensionPriority.Medium);
+      useKeymaps({ Enter: () => mock(4) }, ExtensionPriority.Critical);
 
       return null;
     };
@@ -57,7 +57,7 @@ describe('useKeymap', () => {
   });
 
   it('responds to events in strict mode with a controlled editor', () => {
-    const chain = RemirrorTestChain.create(createReactManager([]));
+    const chain = RemirrorTestChain.create(createReactManager([], { stringHandler: 'html' }));
     const mockSubmit = jest.fn();
 
     const Component = () => {
@@ -86,7 +86,7 @@ describe('useKeymap', () => {
     }
 
     const KeymapComponent = (props: TextEditorProps) => {
-      useKeymap({
+      useKeymaps({
         Enter: () => {
           props.onSubmit();
           return false;
