@@ -1,10 +1,12 @@
 import type { Messages } from '@lingui/core';
-import { camelCase, pascalCase } from 'case-anything';
 import fs from 'fs/promises';
+import loadJson from 'load-json-file';
 import path from 'path';
+import { camelCase, pascalCase } from '@remirror/core-helpers';
 
-import config from '../root/lingui.config';
 import { baseDir, formatFiles } from './helpers';
+
+const config: { locales: string[] } = loadJson.sync(baseDir('support', 'root', 'lingui.config.js'));
 
 /**
  * Create the declaration string.

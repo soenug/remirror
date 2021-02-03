@@ -11,20 +11,34 @@ import assert from 'assert';
 import { promises as fs, readdirSync, Stats } from 'fs';
 import glob from 'globby';
 import isBuiltinModule from 'is-builtin-module';
+import loadJson from 'load-json-file';
 import path from 'path';
 import { format, resolveConfig } from 'prettier';
-import { assertGet, ErrorConstant, findMatches, invariant, pascalCase } from 'remirror';
-import { PlaygroundImports } from 'remirror/playground';
 import sortKeys from 'sort-keys';
-import { ReactPlaygroundImports } from '@remirror/react/playground';
+import type { PackageJson } from 'type-fest';
+import { assertGet, camelCase, findMatches, invariant, pascalCase } from '@remirror/core-helpers';
+import type { DtsCache } from '@remirror/playground';
 
-import type { DtsCache } from '../../packages/remirror__playground/src/playground-types';
 import { baseDir, formatFiles, log } from './helpers';
 
-log.debug('Launching the `generate:playground` script.');
+log.debug('\nLaunching the `generate:playground` script.');
 
 // The location for all the project packages.
 const packagesFolder = baseDir('packages');
+
+const remirrorPackageJson: PackageJson = loadJson.sync(
+  path.join(packagesFolder, 'remirror', 'package.json'),
+);
+const remirrorReactPackageJson: PackageJson = loadJson.sync(
+  path.join(packagesFolder, 'remirror__react', 'package.json'),
+);
+
+const remirrorPackageNames = Object.keys(remirrorPackageJson.dependencies ?? {}).filter(
+  (name) => name.startsWith('@remirror') && !name.startsWith('@remirror/pm'),
+);
+const remirrorReactPackageNames = Object.keys(remirrorReactPackageJson.dependencies ?? {}).filter(
+  (name) => name.startsWith('@remirror') && !name.startsWith('@remirror/pm'),
+);
 
 interface PopulateRemirrorImports {
   /**
@@ -183,7 +197,6 @@ async function extractPackageModuleData(
 
     invariant(dtsEntryPoint, {
       disableLogging: true,
-      code: ErrorConstant.INTERNAL,
       message: `No definition (*.d.ts) file found for entry point: ${name}`,
     });
 
@@ -478,7 +491,7 @@ for (const [name, importName] of externalModules) {
  * `../src/generated` folder.
  */
 async function generateCode(props: ImportGroups) {
-  log.debug('Generating the playground code.');
+  log.debug('\nGenerating the playground code.');
   const { extensions, presets, core, react, unscoped, pm } = props;
   const importGroups: PackageModuleMeta[] = [
     ...Object.values(pm),
@@ -506,8 +519,8 @@ async function generateCode(props: ImportGroups) {
     // intellisense for users of the playground.
     dtsCache[meta.name] = declarations;
 
-    const isScoped = Object.keys(PlaygroundImports).includes(meta.name);
-    const isReactScoped = Object.keys(ReactPlaygroundImports).includes(meta.name);
+    const isScoped = remirrorPackageNames.includes(meta.name);
+    const isReactScoped = remirrorReactPackageNames.includes(meta.name);
 
     if (isScoped) {
       // Add the scoped module to the exported object.
@@ -562,7 +575,7 @@ async function generateCode(props: ImportGroups) {
  * @module
  *
  * DO NOT EDIT: AUTO-GENERATED FILE
- * @see \`support/scripts/playground.ts\`
+ * @see \`support/scripts/src/playground.ts\`
  */
 
 ${[...importDeclarations].join('\n')}
@@ -602,9 +615,11 @@ export const IMPORT_MAP: ImportMap = { imports };
 /**
  * @module
  *
- * DO NOT EDIT: AUTO-GENERATED FILE
- *
  * Provides the module meta data for internal modules.
+ *
+ * DO NOT EDIT: AUTO-GENERATED FILE
+ * @see \`support/scripts/src/playground.ts\`
+ *
  */
 
 import { loadJson } from 'json.macro';
@@ -641,7 +656,7 @@ export const EXTERNAL_MODULE_META: string[] = ${JSON.stringify(
  * @module
  *
  * DO NOT EDIT: AUTO-GENERATED FILE
- * @see \`support/scripts/playground.ts\`
+ * @see \`support/scripts/src/playground.ts\`
  */
 
 import { loadJson } from 'json.macro';
@@ -657,6 +672,55 @@ const dtsCache = loadJson<DtsCache>('./dts.json', 'dtsCache');
 export const DTS_CACHE: DtsCache = dtsCache;
 `;
 
+  const playground = `\
+/**
+ * @module
+ *
+ * This is an internal module which is only used for the playground. The purpose
+ * is to provide all the scoped remirror packages to the playground without
+ * needing to import them all within the \`@remirror/playground\`.
+ *
+ * DO NOT EDIT: AUTO-GENERATED FILE
+ * @see \`support/scripts/src/generate-playground.ts\`
+ */
+
+${remirrorPackageNames.map((name) => `import * as ${camelCase(name)} from '${name}';`).join('\n')}
+
+export const PlaygroundImports = {
+  ${remirrorPackageNames.map((name) => `'${name}': ${camelCase(name)},`).join('\n')}
+} as const;
+`;
+
+  const reactPlayground = `\
+/**
+ * @module
+ *
+ * This is an internal module which is only used for the playground. The purpose
+ * is to provide all the scoped remirror packages to the playground without
+ * needing to import them all within the \`@remirror/playground\`.
+ *
+ * DO NOT EDIT: AUTO-GENERATED FILE
+ * @see \`support/scripts/src/generate-playground.ts\`
+ */
+
+import type { ComponentType } from 'react';
+
+${remirrorReactPackageNames
+  .map((name) => `import * as ${camelCase(name)} from '${name}';`)
+  .join('\n')}
+
+export const ReactPlaygroundImports = {
+  ${remirrorReactPackageNames.map((name) => `'${name}': ${camelCase(name)},`).join('\n')}
+} as const;
+
+export interface PlaygroundExportProps {
+  /**
+   * Use this component to add a debugger to the rendered editor.
+   */
+  DebugComponent: ComponentType<{ name?: string }>;
+}
+`;
+
   return {
     meta,
     /** The require statements fo required libraries. */
@@ -665,6 +729,10 @@ export const DTS_CACHE: DtsCache = dtsCache;
     dtsJson,
     /** The exports the created `json` file via `babel-plugin-macro`. */
     exports,
+    /** The playground exports in `remirror/playground` */
+    playground,
+    /** The playground exports in `@remirror/react/playground` */
+    reactPlayground,
   };
 }
 
@@ -674,6 +742,8 @@ const modulesPath = path.join(generatedFolder, 'modules.ts');
 const jsonPath = path.join(generatedFolder, 'dts.json');
 const exportsPath = path.join(generatedFolder, 'exports.ts');
 const metaPath = path.join(generatedFolder, 'meta.ts');
+const playgroundPath = path.join(packagesFolder, 'remirror', 'src', 'playground.ts');
+const reactPlaygroundPath = path.join(packagesFolder, 'remirror__react', 'src', 'playground.ts');
 
 interface FileFormatterConfig {
   contents: string;
@@ -698,7 +768,7 @@ async function formatAndWriteFiles(files: FileFormatterConfig[]) {
     return fs.writeFile(filepath, contents);
   });
 
-  log.debug('Generating the files.');
+  log.debug('\nGenerating the files.');
 
   // Write to the formatted code to the output path for consumption by the rest
   // of the playground.
@@ -723,12 +793,11 @@ async function ensureActiveBuild() {
 
   invariant(stat?.isFile(), {
     disableLogging: true,
-    code: ErrorConstant.INTERNAL,
     message:
       'The build must be run before attempting to generate the playground files.\n\nPlease run `pnpm build` to resolve this issue.',
   });
 
-  log.debug('There is an active build available.');
+  log.debug('\nThere is an active build available.');
 }
 
 /**
@@ -822,20 +891,24 @@ async function main() {
   });
 
   // Generate the code from the importGroups.
-  const { exports, dtsJson: json, modules, meta } = await generateCode({
-    pm,
-    extensions,
-    presets,
-    core,
-    react,
-    unscoped,
-  });
+  const { exports, dtsJson: json, modules, meta, playground, reactPlayground } = await generateCode(
+    {
+      pm,
+      extensions,
+      presets,
+      core,
+      react,
+      unscoped,
+    },
+  );
 
   // Write the files to the intended location.
   await formatAndWriteFiles([
     { contents: meta, filepath: metaPath },
     { contents: exports, filepath: exportsPath },
     { contents: modules, filepath: modulesPath },
+    { contents: playground, filepath: playgroundPath },
+    { contents: reactPlayground, filepath: reactPlaygroundPath },
     { contents: json, filepath: jsonPath, parser: 'json' },
   ]);
 

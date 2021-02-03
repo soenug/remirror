@@ -9,7 +9,6 @@
 
 import { transform } from '@linaria/babel-preset';
 import autoprefixer from 'autoprefixer';
-import { camelCase, pascalCase } from 'case-anything';
 import chalk from 'chalk';
 import cpy from 'cpy';
 import fs from 'fs/promises';
@@ -20,6 +19,7 @@ import postcss from 'postcss';
 import postcssImport from 'postcss-import';
 import postcssNested from 'postcss-nested';
 import prettier from 'prettier';
+import { camelCase, pascalCase } from '@remirror/core-helpers';
 
 import { baseDir, rm } from './helpers';
 

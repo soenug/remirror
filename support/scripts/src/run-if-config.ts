@@ -9,7 +9,7 @@
 
 import { execSync } from 'child_process';
 
-import { readProperty } from './helpers/read-config';
+import { readProperty } from './read-config';
 
 const [, , property, ...args] = process.argv;
 const command = args.join(' ');

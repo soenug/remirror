@@ -10,10 +10,10 @@ import globby from 'globby';
 import os from 'os';
 import pLimit from 'p-limit';
 import path from 'path';
-import { deepMerge, isPlainObject, isString, object, omitUndefined } from 'remirror';
 import sortKeys from 'sort-keys';
 import { PackageJson, TsConfigJson } from 'type-fest';
 import writeJSON from 'write-json-file';
+import { deepMerge, isPlainObject, isString, object, omitUndefined } from '@remirror/core-helpers';
 
 import {
   baseDir,

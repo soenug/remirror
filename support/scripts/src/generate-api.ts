@@ -1,10 +1,10 @@
 import { ExtractorLogLevel, IConfigFile } from '@microsoft/api-extractor';
-// import { readFile, writeFile } from 'fs/promises';
 import JestWorker from 'jest-worker';
 import os from 'os';
 import pLimit from 'p-limit';
 import path from 'path';
 
+import type * as CustomWorker from './api-extractor.worker';
 import {
   baseDir,
   getAllDependencies,
@@ -16,6 +16,7 @@ import {
 const [, , ...args] = process.argv;
 const fix = args.includes('--fix');
 const reportFolder = baseDir('support', 'api');
+const TEST_WORKER_PATH = require.resolve('../api-extractor.worker');
 
 /**
  * Get all typed packages.
@@ -26,16 +27,6 @@ async function getPackages() {
   return packages.filter((pkg) => !pkg.private && pkg.types && !pkg['@remirror']?.skipApi);
 }
 
-const overrideTsconfig = {
-  extends: baseDir('support', 'tsconfig.base.json'),
-  compilerOptions: {
-    noEmit: true,
-    isolatedModules: true,
-  },
-};
-
-const TEST_WORKER_PATH = require.resolve('./workers/api-extractor.js');
-
 const worker = new JestWorker(TEST_WORKER_PATH, {
   exposedMethods: ['run'],
   forkOptions: {
@@ -44,11 +35,7 @@ const worker = new JestWorker(TEST_WORKER_PATH, {
   },
   maxRetries: 1,
   numWorkers: os.cpus().length - 1,
-}) as WorkerInterface;
-
-interface WorkerInterface extends JestWorker {
-  run: (...args: any[]) => Promise<void>;
-}
+}) as JestWorker & typeof CustomWorker;
 
 if (worker.getStdout()) {
   worker.getStdout().pipe(process.stdout);
@@ -129,14 +116,14 @@ async function runApiExtractor() {
 
     promises.push(
       limit(() =>
-        worker.run(
+        worker.run({
           configObject,
           configObjectFullPath,
-          json,
+          packageJson: json as any,
           packageJsonFullPath,
-          !!fix,
+          localBuild: !!fix,
           typescriptCompilerFolder,
-        ),
+        }),
       ),
     );
   }

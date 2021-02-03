@@ -1,7 +1,9 @@
 import { lstat, readFile } from 'fs/promises';
+import loadJson from 'load-json-file';
 
-import DEFAULT_CONFIG from '../../.config.sample.json';
-import { baseDir, log } from './';
+import { baseDir, log } from './helpers';
+
+const DEFAULT_CONFIG: ConfigFile = loadJson.sync(baseDir('support', '.config.sample.json'));
 
 /**
  * Check if a file exists for the provide `filePath` the provided target.
@@ -22,6 +24,7 @@ export interface HooksConfig {
    * Set to true to run the pre commit hook.
    */
   preCommit: boolean;
+
   /**
    * Set to true to run the checks before pushing code.
    */

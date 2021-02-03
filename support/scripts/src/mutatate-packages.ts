@@ -11,21 +11,17 @@
 import os from 'os';
 import pLimit from 'p-limit';
 import path from 'path';
-import { invariant } from 'remirror';
 import { parse } from 'semver';
 import writeJSON from 'write-json-file';
+import { invariant } from '@remirror/core-helpers';
 
-import { baseDir, getAllDependencies, log } from './helpers';
-
-const prerelease = process.env.CI_PRERELEASE;
-
-log.debug('\nUpdate all packages for prerelease:', prerelease);
+import { baseDir, getAllDependencies } from './helpers';
 
 /**
  * Read through the packages and update all the versions of internal
  * dependencies to be the new version
  */
-async function mutatePackageVersions() {
+export async function mutatePackageVersions(prerelease: string) {
   // The options for writing the json files
   const options = { detectIndent: true };
 
@@ -36,7 +32,7 @@ async function mutatePackageVersions() {
   const versionedNames: Record<string, string> = {};
 
   for (const pkg of packages) {
-    versionedNames[pkg.name] = getPreReleaseVersion(pkg.version);
+    versionedNames[pkg.name] = getPreReleaseVersion(pkg.version, prerelease);
   }
 
   for (const pkg of packages) {
@@ -70,7 +66,7 @@ async function mutatePackageVersions() {
 /**
  * Update the pre-release version to use the PR version.
  */
-function getPreReleaseVersion(version: string | undefined) {
+function getPreReleaseVersion(version: string | undefined, prerelease: string) {
   const semver = parse(version);
   invariant(semver, { message: 'Invalid version provided' });
 
@@ -96,5 +92,3 @@ function mutateDependencies(
     }
   }
 }
-
-mutatePackageVersions();

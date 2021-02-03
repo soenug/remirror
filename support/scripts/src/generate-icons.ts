@@ -5,17 +5,27 @@
  * https://github.com/react-icons/react-icons/blob/10199cca7abeb3efbc647090714daa279da45779/packages/react-icons/src/icons/index.js#L259-L274
  */
 
-import { camelCase, capitalCase, kebabCase, pascalCase } from 'case-anything';
 import chalk from 'chalk';
 import cheerio from 'cheerio';
 import { promises as fs } from 'fs';
 import globby from 'globby';
+import loadJson from 'load-json-file';
 import path from 'path';
-import { isEmptyObject, object } from 'remirror';
-import type { IconTree } from 'remirror/icons';
+import {
+  camelCase,
+  capitalCase,
+  isEmptyObject,
+  kebabCase,
+  object,
+  pascalCase,
+} from '@remirror/core-helpers';
+import type { IconTree } from '@remirror/icons';
 
-import data from './data/icons.json';
 import { baseDir, formatFiles, log } from './helpers';
+
+const data: { icons: string[] } = loadJson.sync(
+  baseDir('support', 'scripts', 'data', 'icons.json'),
+);
 
 // The icons which will are used within the `remirror` code base and included in
 // the default bundle.

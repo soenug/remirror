@@ -1,3 +1,9 @@
+/**
+ * @script
+ *
+ * TODO move this file to `svgmoji/svgmoji`.
+ */
+
 import { bitmap2vector } from 'bitmap2vector';
 import fontkit, { Glyph } from 'fontkit';
 import { mkdir, writeFile } from 'fs/promises';

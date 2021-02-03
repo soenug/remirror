@@ -1,4 +1,9 @@
-import { Extractor, ExtractorConfig } from '@microsoft/api-extractor';
+import {
+  Extractor,
+  ExtractorConfig,
+  IExtractorConfigPrepareOptions,
+  IExtractorInvokeOptions,
+} from '@microsoft/api-extractor';
 import chalk from 'chalk';
 import exit from 'exit';
 
@@ -8,15 +13,17 @@ process.on('uncaughtException', (err) => {
   exit(1);
 });
 
-export async function run(
+interface RunProps extends IExtractorConfigPrepareOptions, IExtractorInvokeOptions {}
+
+export async function run({
   configObject,
   configObjectFullPath,
   packageJson,
   packageJsonFullPath,
   localBuild,
   typescriptCompilerFolder,
-) {
-  console.log('Extracting for', packageJson.name);
+}: RunProps) {
+  console.log('Extracting for', packageJson?.name);
 
   const extractor = ExtractorConfig.prepare({
     configObject,
@@ -32,9 +39,9 @@ export async function run(
   });
 
   if (result.succeeded) {
-    console.log(chalk`{green.bold ${packageJson.name} } API check successful.`);
+    console.log(chalk`{green.bold ${packageJson?.name} } API check successful.`);
   } else if (!localBuild && result.apiReportChanged) {
-    const message = chalk`{red {bold ${packageJson.name}: } API check failed with {bold ${result.errorCount} errors } and {bold ${result.warningCount} warnings } }\n\nRebuid the project \`pnpm build\` and run: \`pnpm fix:api\` to update the API.\n\n`;
+    const message = chalk`{red {bold ${packageJson?.name}: } API check failed with {bold ${result.errorCount} errors } and {bold ${result.warningCount} warnings } }\n\nRebuid the project \`pnpm build\` and run: \`pnpm fix:api\` to update the API.\n\n`;
     console.error(message);
 
     throw new Error(message);

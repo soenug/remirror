@@ -6,8 +6,8 @@
 
 import { execSync } from 'child_process';
 
-import { environment } from '../jest/helpers';
-import { readProperty } from './helpers/read-config';
+import { environment } from './helpers';
+import { readProperty } from './read-config';
 
 const shouldRunMacPostInstall = readProperty('hooks.macPostInstall');
 
