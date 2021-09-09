@@ -25,38 +25,4 @@ const Basic: React.FC = () => {
   );
 };
 
-export const Resizable: React.FC = () => {
-  const { manager } = useRemirror({
-    extensions: () => [new IframeExtension({ enableResizing: true })],
-  });
-
-  return (
-    <ThemeProvider>
-      <Remirror manager={manager} autoRender='end'>
-        <AddIframeButton />
-      </Remirror>
-    </ThemeProvider>
-  );
-};
-
-const AddYoutubeButton = () => {
-  const commands = useCommands();
-  const handleClick = () => commands.addYouTubeVideo({ video: 'Zi7sRMcJT-o', startAt: 450 });
-  return <button onClick={handleClick}>Add video</button>;
-};
-
-export const Youtube: React.FC = () => {
-  const { manager } = useRemirror({
-    extensions: () => [new IframeExtension({ enableResizing: true })],
-  });
-
-  return (
-    <ThemeProvider>
-      <Remirror manager={manager} autoRender='end'>
-        <AddYoutubeButton />
-      </Remirror>
-    </ThemeProvider>
-  );
-};
-
 export default Basic;
