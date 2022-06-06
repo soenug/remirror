@@ -3,7 +3,13 @@ hide_title: true
 title: 'useEvent'
 ---
 
-# `useEvent`
+# `useEvent` (v1 only)
+
+:::danger v2 breaking change!
+
+This hook was renamed to [`useEditorEvent`](/docs/hooks/use-editor-event)
+
+:::danger
 
 ```tsx
 useEvent(event, handler);
@@ -132,7 +138,7 @@ The following events will be standardized in a future release of Remirror.
 
 Two outliers are the `contextmenu` and `hover` events, for historical reasons they return a helper object as **_both_** the first and second parameter. The **first** parameter only has an `event` property to expose the browser event.
 
-Remirror maintainers plan to standardize this behaviour in a future release, to return just the `event` object as the first argument, and the helper object as the second argument.
+This behaviour is standardized in Remirror v2, to return just the `event` object as the first argument, and the helper object as the second argument.
 
 To ease your future migration path, use the pattern below - where we deconstruct `event` from the first argument, and use the second argument helper.
 
@@ -147,4 +153,4 @@ const handleHover = useCallback(({ event }, props) => {
 useEvent('hover', handleHover);
 ```
 
-This means in the future, all you would need to do is to replace `{ event }` with `event`, to migrate your code.
+This means when migrating to v2, all you would need to do is to replace `{ event }` with `event`, to migrate your code.
