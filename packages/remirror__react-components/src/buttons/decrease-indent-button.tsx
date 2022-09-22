@@ -1,6 +1,6 @@
 import React, { FC, useCallback } from 'react';
 import { NodeFormattingExtension } from 'remirror/extensions';
-import { useCommands, useCurrentSelection } from '@remirror/react-core';
+import { useCommands } from '@remirror/react-core';
 
 import { CommandButton, CommandButtonProps } from './command-button';
 
@@ -9,8 +9,6 @@ export interface DecreaseIndentButtonProps
 
 export const DecreaseIndentButton: FC<DecreaseIndentButtonProps> = (props) => {
   const { decreaseIndent } = useCommands<NodeFormattingExtension>();
-  // Force component update on selection change
-  useCurrentSelection();
 
   const handleSelect = useCallback(() => {
     if (decreaseIndent.enabled()) {
