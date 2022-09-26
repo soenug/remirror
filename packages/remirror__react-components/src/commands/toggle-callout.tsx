@@ -2,7 +2,7 @@ import React, { ComponentPropsWithoutRef, ElementType, ReactElement, useCallback
 import { CalloutExtension, CalloutExtensionAttributes } from 'remirror/extensions';
 import { useActive, useCommands } from '@remirror/react-core';
 
-import { CommandButton } from '../buttons';
+import { CommandButton } from '../base-components';
 
 export type ToggleCalloutProps<T extends ElementType> = {
   attrs?: Partial<CalloutExtensionAttributes>;
